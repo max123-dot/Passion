@@ -31,11 +31,32 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
   get('photos').append(button);
 });
 document.querySelectorAll('.close').forEach(button=>button.onclick=()=>button.parentNode.close());
-document.querySelectorAll('summary').forEach(item=>get('room').add(new Option(item.textContent)));
+const rooms=[...document.querySelectorAll('#rooms details')];
+const roomSelect=get('room');
+rooms.forEach(item=>{
+  const name=item.querySelector('summary span').textContent;
+  roomSelect.add(new Option(name));
+});
+
+function updateEstimate(){
+  const rate=Number(rooms[roomSelect.selectedIndex-1]?.dataset.rate);
+  const nights=(departure.valueAsNumber-arrival.valueAsNumber)/86400000;
+  const money=value=>'₦'+value.toLocaleString('en-NG');
+  let estimate='Choose a room and dates for a one-room estimate.';
+  if(rate){
+    estimate=money(rate)+' per night';
+    if(nights>0 && arrival.value>=arrival.min){
+      estimate='Estimated room total for '+nights+(nights===1?' night':' nights')+' — '+money(rate*nights);
+    }
+  }
+  get('estimate').textContent=estimate;
+}
+roomSelect.onchange=updateEstimate;
 document.querySelectorAll('[data-book]').forEach(button=>button.onclick=()=>{
   toggleMenu(false);
   const choice=button.closest("details") || button.closest("#rooms")?.querySelector("details[open]");
-  get("room").value=choice?.querySelector("summary").textContent || 'Any available room';
+  get("room").value=choice?.querySelector("summary span").textContent || 'Any available room';
+  updateEstimate();
   get('booking').showModal();
 });
 const arrival=get('arrival'),departure=get('departure');
@@ -43,7 +64,9 @@ arrival.min=new Date(Date.now()+3600000).toISOString().slice(0,10);
 arrival.oninput=()=>{
   departure.min=new Date(Date.parse(arrival.value||arrival.min)+86400000).toISOString().slice(0,10);
   if(departure.value<departure.min) departure.value='';
+  updateEstimate();
 };
+departure.oninput=updateEstimate;
 arrival.oninput();
 document.querySelector('form').onsubmit=e=>{
   e.preventDefault();
@@ -64,7 +87,7 @@ document.querySelector('form').onsubmit=e=>{
   ].filter(Boolean).join('\n');
   window.location.assign('https://wa.me/2349168535926?text='+encodeURIComponent(message));
 };
-const rooms=[...document.querySelectorAll('details')];
+
 rooms.forEach((item,i)=>{
   item.ontoggle=()=>{
     if(!item.open) return;
