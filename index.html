@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passion Vibes Hotel & Lounge · Warri, Nigeria</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="arrow" viewBox="0 0 32 20"><path d="M1 10H30M21 1L30 10L21 19" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+<symbol id="flower" viewBox="-26 -26 52 52"></symbol></defs></svg>
+<main>
+<section class="hero" id="home">
+<img class="scene active" src="luxury_bedroom.webp" alt="Warmly lit hotel bedroom overlooking the city">
+<img class="scene" src="outdoor_patio.webp" alt="Garden terrace at sunset">
+<img class="scene" src="breakfast_food.webp" alt="Breakfast with coffee and toast">
+<header>
+<a class="logo" href="#home"><svg><use href="#flower"/></svg><span>Passion Vibes<small>Hotel & Lounge</small></span></a>
+<nav id="links"><a href="#rooms">Rooms & Suites</a><a href="#dining">Dining</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+<button class="book" data-book>Book a stay <svg><use href="#arrow"/></svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</header>
+<div class="intro">
+<div class="eyebrow">Warri, Nigeria</div>
+<h1>Passion <i>Vibes</i></h1>
+<p>Quiet suites, garden dining and a warm welcome<br> around the clock in the heart of Warri.</p>
+<a class="cta" href="#rooms">Explore rooms <svg><use href="#arrow"/></svg></a>
+</div>
+<div class="base">
+<a href="#rooms"><svg><use href="#arrow"/></svg> Scroll to discover</a>
+<div class="controls"><span aria-live="polite" id="count">01</span><div class="track"><div id="progress"></div></div>03
+<button aria-label="Previous photo" id="prev"><svg><use href="#arrow"/></svg></button><button aria-label="Next photo" id="next"><svg><use href="#arrow"/></svg></button></div>
+</div></section>
+<section class="split" id="rooms"><img src="luxury_bedroom.webp" alt="King bed and seating area"><div>
+<div class="eyebrow">Stay with us</div><h2>Rooms <i>& Suites</i></h2>
+<details open><summary>Executive Royal Suite</summary>City views, mood lighting and 24-hour room service.<button data-book>₦95,000 / night ↗</button></details>
+<details><summary>Presidential Penthouse Suite</summary>A private balcony, Jacuzzi and king bed in a soundproofed suite.<button data-book>₦150,000 / night ↗</button></details>
+<details><summary>Deluxe Sanctuary Room</summary>King bed, high-speed Wi-Fi and breakfast included.<button data-book>₦65,000 / night ↗</button></details>
+<button class="cta" data-book>Check availability <svg><use href="#arrow"/></svg></button></div></section>
+<section class="split" id="dining"><img src="outdoor_patio.webp" alt="Outdoor dining beneath garden lights"><div><div class="eyebrow">Dining</div><h2>At the <i>terrace</i></h2><p>Start the day with fresh coffee and breakfast. Come back at sunset for suya from the grill under the palms.</p><a class="cta" href="tel:+2349168535926">Call to reserve a table ↗</a></div></section>
+<section id="gallery"><div class="eyebrow">Gallery</div><h2>Inside <i>Passion Vibes</i></h2><div id="photos"></div></section>
+</main>
+<footer id="contact"><div class="eyebrow">Contact</div><h2>Find us in <i>Warri</i></h2>
+<a href="https://maps.google.com/?q=15+Metronex+Road+Warri+Delta+Nigeria">15 Metronex Road, Warri, Delta State, Nigeria ↗</a>
+<a href="tel:+2349168535926">+234 916 853 5926</a><a href="tel:+2349122692389">+234 912 269 2389</a><a href="https://instagram.com/passionvibes.ng">Instagram ↗</a></footer>
+<dialog id="booking"><button class="close" aria-label="Close">×</button><div class="eyebrow">Passion Vibes</div><h2>Plan your <i>stay</i></h2>
+<form><label>Room<select id="room"><option>Any available room</option></select></label>
+<label>Check-in<input type="date" required id="arrival"></label><label>Check-out<input type="date" required id="departure"></label>
+<label>Guests<input type="number" id="guests" required min="1" value="2"></label>
+<p>The hotel will confirm availability and rates after you send your request on WhatsApp.</p><button class="cta">Continue to WhatsApp ↗</button></form></dialog>
+<dialog id="viewer"><button class="close" aria-label="Close photo">×</button><img alt=""></dialog>
+<script src="script.js"></script></body></html>
