@@ -1,5 +1,4 @@
 const get = id => document.getElementById(id);
-get('flower').innerHTML = Array.from({length:12},(_,i)=>'<path d="M0 0 Q-9 -12 0 -25 Q9 -12 0 0" stroke="currentColor" fill="none" transform="rotate('+30*i+')"/>').join('');
 const scenes = [...document.querySelectorAll('.scene')];
 let current=0;
 function slide(step){
@@ -18,9 +17,10 @@ function toggleMenu(open){
 get('menu').onclick=()=>toggleMenu(!get('links').classList.contains('open'));
 get('links').onclick=()=>toggleMenu(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
-scenes.forEach(img=>{
+[...scenes, ...document.querySelectorAll("#photos img")].forEach(img=>{
   const button=document.createElement('button');
-  const photo=new Image();
+  const photo=img.closest("#photos") ? img : new Image();
+  photo.loading="lazy";
   photo.src=img.src;
   photo.alt=img.alt;
   button.append(photo);
@@ -34,7 +34,8 @@ document.querySelectorAll('.close').forEach(button=>button.onclick=()=>button.pa
 document.querySelectorAll('summary').forEach(item=>get('room').add(new Option(item.textContent)));
 document.querySelectorAll('[data-book]').forEach(button=>button.onclick=()=>{
   toggleMenu(false);
-  get('room').value=button.closest('details')?.querySelector('summary').textContent || 'Any available room';
+  const choice=button.closest("details") || button.closest("#rooms")?.querySelector("details[open]");
+  get("room").value=choice?.querySelector("summary").textContent || 'Any available room';
   get('booking').showModal();
 });
 const arrival=get('arrival'),departure=get('departure');
@@ -46,6 +47,30 @@ arrival.oninput=()=>{
 arrival.oninput();
 document.querySelector('form').onsubmit=e=>{
   e.preventDefault();
-  const message='Hello Passion Vibes! Please confirm availability and rates for '+get('room').value+' from '+arrival.value+' to '+departure.value+' for '+get('guests').value+' guest(s).';
-  window.open('https://wa.me/2349168535926?text='+encodeURIComponent(message),'_blank','noopener');
+  const format = value => new Date(value).toLocaleDateString('en-GB', {
+    day:'numeric', month:'short', year:'numeric', timeZone:'UTC'
+  });
+  const notes=get('notes').value.trim();
+  const message=[
+    "Hello Passion Vibes! I'd like to request a stay.",
+    'Name: '+get('guestName').value.trim(),
+    'Room: '+get('room').value,
+    'Check-in: '+format(arrival.value),
+    'Check-out: '+format(departure.value),
+    'Nights: '+(departure.valueAsNumber-arrival.valueAsNumber)/86400000,
+    'Guests: '+get('guests').value,
+    notes && 'Special requests: '+notes,
+    'Please confirm availability and the total price. Thank you!'
+  ].filter(Boolean).join('\n');
+  window.location.assign('https://wa.me/2349168535926?text='+encodeURIComponent(message));
 };
+const rooms=[...document.querySelectorAll('details')];
+rooms.forEach((item,i)=>{
+  item.ontoggle=()=>{
+    if(!item.open) return;
+    rooms.forEach(other=>{if(other!==item) other.open=false});
+    const photo=[scenes[1],document.querySelector('#photos img[src$="seating.webp"]'),scenes[2]][i];
+    get('roomImage').src=photo.src;
+    get('roomImage').alt=photo.alt;
+  };
+});
