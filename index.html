@@ -2,8 +2,16 @@
 <title>Passion Vibes Hotel & Lounge · Warri, Nigeria</title>
 <link rel="stylesheet" href="style.css">
 <body>
-<svg width="0" height="0" style="position:absolute"><defs>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
 <symbol id="arrow" viewBox="0 0 32 20"><path d="M1 10H30M21 1L30 10L21 19" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+<symbol id="instagram" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/></g>
+  <circle cx="17.6" cy="6.5" r="1.2" fill="currentColor"/>
+</symbol>
+<symbol id="whatsapp" viewBox="0 0 24 24">
+  <path d="M3.8 16.6A9.5 9.5 0 1 1 7.3 20.2L2.5 21.5Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+  <path fill="currentColor" d="M8.5 6.7c-.6 0-1.8 1.2-1.8 2.8 0 2.9 4.9 7.8 8.3 7.8 1.4 0 2.6-1 2.6-2.4 0-.4-2.7-1.7-3-1.6l-1.3 1.5q-2.6-1.1-4-3.8l1.2-1.3c.1-.3-1-3-1.3-3Z"/>
+</symbol>
 </defs></svg>
 <main>
 <section class="hero" id="home">
@@ -13,44 +21,48 @@
 <header>
 <a class="logo" href="#home"><img src="logo.jpeg" alt="Passion Vibes Hotel and Lounge"></a>
 <nav id="links"><a href="#rooms">Rooms & Suites</a><a href="#hotel">The Hotel</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
-<button class="book" data-book>Book a stay <svg><use href="#arrow"/></svg></button>
-<button id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<div class="social">
+  <a href="https://instagram.com/passionvibes.ng" aria-label="Passion Vibes on Instagram"><svg aria-hidden="true"><use href="#instagram"/></svg></a>
+  <a href="https://wa.me/2349168535926" aria-label="Chat with Passion Vibes on WhatsApp"><svg aria-hidden="true"><use href="#whatsapp"/></svg></a>
+</div>
+<button class="book" data-book>Book a stay</button>
+<button id="menu" aria-controls="links" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 </header>
 <div class="intro">
-<div class="eyebrow">Warri, Nigeria</div>
-<h1>Passion <i>Vibes</i></h1>
-<p>Hotel & Lounge</p>
-<button class="cta" data-book>Book your stay <svg><use href="#arrow"/></svg></button>
-<a class="explore" href="#rooms">Explore rooms</a>
+<h1>Passion Vibes</h1>
+<p>Hotel &amp; Lounge in Warri, Nigeria</p>
+<a class="cta" href="#rooms">Explore rooms</a>
 </div>
 <div class="base">
-<a href="#rooms"><svg><use href="#arrow"/></svg> Scroll to discover</a>
 <div class="controls"><span aria-live="polite" id="count">01</span><div class="track"><div id="progress"></div></div>03
 <button aria-label="Previous photo" id="prev"><svg><use href="#arrow"/></svg></button><button aria-label="Next photo" id="next"><svg><use href="#arrow"/></svg></button></div>
 </div></section>
 <section class="split" id="rooms"><img id="roomImage" src="images/suite.webp" alt="Olive and white guest room" loading="lazy"><div>
-<div class="eyebrow">Stay with us</div><h2>Rooms <i>& Suites</i></h2>
-<details open><summary>Executive Royal Suite</summary>City views, mood lighting and 24-hour room service.<button data-book>₦95,000 / night ↗</button></details>
-<details><summary>Presidential Penthouse Suite</summary>A private balcony, Jacuzzi and king bed in a soundproofed suite.<button data-book>₦150,000 / night ↗</button></details>
-<details><summary>Deluxe Sanctuary Room</summary>King bed, high-speed Wi-Fi and breakfast included.<button data-book>₦65,000 / night ↗</button></details>
-<button class="cta" data-book>Check availability <svg><use href="#arrow"/></svg></button></div></section>
-<section class="split" id="hotel"><img loading="lazy" src="images/hall.webp" alt="Hotel corridor with gold trim and recessed lighting"><div><div class="eyebrow">The hotel</div><h2>Welcome to <i>Warri</i></h2><p>Look for the gold Passion sign on Metronex Road. Inside, you’ll find softly lit rooms, crisp white linen and a lounge where you can settle in after the journey.</p><a class="cta" href="https://maps.google.com/?q=15+Metronex+Road+Warri+Delta+Nigeria">Get directions ↗</a></div></section>
-<section id="gallery"><div class="eyebrow">Gallery</div><h2>Inside <i>Passion Vibes</i></h2><div id="photos">
+<h2>Rooms & Suites</h2>
+<details open><summary>Executive Royal Suite</summary>City views, mood lighting and 24-hour room service.<button data-book>₦95,000 / night</button></details>
+<details><summary>Presidential Penthouse Suite</summary>A private balcony, Jacuzzi and king bed in a soundproofed suite.<button data-book>₦150,000 / night</button></details>
+<details><summary>Deluxe Sanctuary Room</summary>King bed, high-speed Wi-Fi and breakfast included.<button data-book>₦65,000 / night</button></details>
+<button class="cta" data-book>Check availability</button></div></section>
+<section class="split" id="hotel"><img loading="lazy" src="images/hall.webp" alt="Hotel corridor with gold trim and recessed lighting"><div><h2>Welcome to Warri</h2><p>Look for the gold Passion sign on Metronex Road. Inside, you’ll find softly lit rooms, crisp white linen and a lounge where you can settle in after the journey.</p><a class="cta" href="https://maps.google.com/?q=15+Metronex+Road+Warri+Delta+Nigeria">Get directions</a></div></section>
+<section id="gallery"><h2>Photo gallery</h2><div id="photos">
 <img src="images/seating.webp" alt="Guest room seating and wardrobe">
 <img src="images/bath.webp" alt="Tiled bathroom with rainfall shower">
 <img src="images/hall.webp" alt="Hallway leading to the rooms">
 </div></section>
 </main>
-<footer id="contact"><div class="eyebrow">Contact</div><h2>Find us in <i>Warri</i></h2>
-<a href="https://maps.google.com/?q=15+Metronex+Road+Warri+Delta+Nigeria">15 Metronex Road, Warri, Delta State, Nigeria ↗</a>
-<a href="tel:+2349168535926">+234 916 853 5926</a><a href="tel:+2349122692389">+234 912 269 2389</a><a href="https://instagram.com/passionvibes.ng">Instagram ↗</a></footer>
-<dialog id="booking" aria-labelledby="plan"><button class="close" aria-label="Close">×</button><div class="eyebrow">Passion Vibes</div><h2 id="plan">Plan your <i>stay</i></h2>
+<footer id="contact"><h2>Find us in Warri</h2>
+<a href="https://maps.google.com/?q=15+Metronex+Road+Warri+Delta+Nigeria">15 Metronex Road, Warri, Delta State, Nigeria</a>
+<a href="tel:+2349168535926">+234 916 853 5926</a><a href="tel:+2349122692389">+234 912 269 2389</a><div class="social">
+  <a href="https://instagram.com/passionvibes.ng" aria-label="Passion Vibes on Instagram"><svg aria-hidden="true"><use href="#instagram"/></svg></a>
+  <a href="https://wa.me/2349168535926" aria-label="Chat with Passion Vibes on WhatsApp"><svg aria-hidden="true"><use href="#whatsapp"/></svg></a>
+</div></footer>
+<dialog id="booking" aria-labelledby="plan"><button class="close" aria-label="Close">×</button><h2 id="plan">Plan your stay</h2>
 <form>
 <label class="wide">Full name<input id="guestName" autocomplete="name" required pattern=".*\S.*" maxlength="80" placeholder="Your name"></label>
 <label class="wide">Room<select id="room"><option>Any available room</option></select></label>
 <label>Check-in<input type="date" required id="arrival"></label><label>Check-out<input type="date" required id="departure"></label>
 <label>Guests<input type="number" id="guests" required min="1" value="2"></label>
 <label>Special requests (optional)<input id="notes" maxlength="200" placeholder="Late arrival, etc."></label>
-<p class="wide">Review and send your request in WhatsApp. The hotel will confirm availability and rates. No payment is taken here.</p><button class="cta wide">Book via WhatsApp ↗</button></form></dialog>
+<p class="wide">Review and send your request in WhatsApp. The hotel will confirm availability and rates. No payment is taken here.</p><button class="cta wide">Book via WhatsApp</button></form></dialog>
 <dialog id="viewer"><button class="close" aria-label="Close photo">×</button><img alt=""></dialog>
 <script src="script.js"></script></body></html>

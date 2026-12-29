@@ -5,7 +5,7 @@ function slide(step){
   current=(current+step+scenes.length)%scenes.length;
   scenes.forEach((img,i)=>img.classList.toggle('active',i===current));
   get('count').textContent='0'+(current+1);
-  get('progress').style.width=(current+1)*100/scenes.length+'%';
+  get('progress').style.transform='scaleX('+(current+1)/scenes.length+')';
 }
 get('prev').onclick=()=>slide(-1);
 get('next').onclick=()=>slide(1);
